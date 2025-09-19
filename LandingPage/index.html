@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadioHead - Discografia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <img src="images/RadioheadLogo.png" alt="Logo do Radiohead" loading="lazy" width="100">
+    <div class="logo">
+      <h1>RadioHead</h1>    
+    </div>
+  </header>
+
+  <section class="hero">
+    <img loading="lazy">
+    <h2>Conheca sobre RadioHead</h2>
+    <p>Veja os albuns iconicos que marcaram o rock alternativo</p>
+    <a href="https://wikipedia.org/wiki/Radiohead_discography" class="btn" target="_blank">Ver Discografia</a>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <h2>Historia do RadioHead</h2>
+    <p >
+        Os musicos que viriam a formar o RadioHead estudaram juntos numa escola publica so para homens chamada Abingdon. Thom Yorke e Colin Greenwood eram do mesmo ano, Phil Selway e Ed O'Brien eram um ano mais velhos do que eles e Jonny Greenwood era um ano mais novo. Em 1985, eles formaram a banda On a Friday, fazendo referencia ao unico dia da semana em que podiam ensaiar. O primeiro concerto da banda ocorreu no final do mesmo ano, no Jericho Tavern, em Oxford. Originalmente, Jonny Greenwood se juntou a banda como teclista mas, algum tempo depois, tornou-se o guitarrista principal. Ainda que Thom, Ed, Phil e Colin tenham terminado seus estudos em 1987, o grupo continuou a se reunir aos fins de semana e feriados.
+    </p>
+</section>
+
+<section id="albuns" class="albuns">
+  <h2>Veja os Albuns</h2>
+  <div class="carousel">
+
+    <div class="carousel-track">
+      <div class="album"><img src="images/PabloHoney.png" alt="Pablo Honey"><h3>Pablo Honey</h3></div>
+      <div class="album"><img src="images/TheBends.webp" alt="The Bends"><h3>The Bends</h3></div>
+      <div class="album"><img src="images/OkComputer.jfif" alt="OK Computer"><h3>OK Computer</h3></div>
+      <div class="album"><img src="images/KidA.webp" alt="Kid A"><h3>Kid A</h3></div>
+      <div class="album"><img src="images/Amnesiac.jpg" alt="Amnesiac"><h3>Amnesiac</h3></div>
+      <div class="album"><img src="images/HTTT.jfif" alt="Hail to the Thief"><h3>Hail to the Thief</h3></div>
+      <div class="album"><img src="images/InRainbows.jfif" alt="In Rainbows"><h3>In Rainbows</h3></div>
+      <div class="album"><img src="images/TKOL.webp" alt="The King of Limbs"><h3>The King of Limbs</h3></div>
+      <div class="album"><img src="images/AMSP.webp" alt="A Moon Shaped Pool"><h3>A Moon Shaped Pool</h3></div>
+      <div class="album"><img src="images/MiniDisk.jpg" alt="Minidiscs [Hacked]"><h3>Minidiscs</h3></div>
+    </div>
+
+    <div class="thumbnails">
+      <img src="images/PabloHoney.png" data-index="0" alt="Pablo Honey">
+      <img src="images/TheBends.webp" data-index="1" alt="The Bends">
+      <img src="images/OkComputer.jfif" data-index="2" alt="OK Computer">
+      <img src="images/KidA.webp" data-index="3" alt="Kid A">
+      <img src="images/Amnesiac.jpg" data-index="4" alt="Amnesiac">
+      <img src="images/HTTT.jfif" data-index="5" alt="Hail to the Thief">
+      <img src="images/InRainbows.jfif" data-index="6" alt="In Rainbows">
+      <img src="images/TKOL.webp" data-index="7" alt="The King of Limbs">
+      <img src="images/AMSP.webp" data-index="8" alt="A Moon Shaped Pool">
+      <img src="images/MiniDisk.jpg" data-index="9" alt="Minidiscs">
+    </div>
+  </div>
+</section>
+
+  <section id="comprar" class="comprar">
+    <h2>Conheca a Loja Oficial</h2>
+    <p>Compre Roupas, Chaveiros, Discos e Etc</p>
+    <a href="https://store.wasteheadquarters.com/" class="btn destaque">Comprar Agora</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 RadioHead Fansite</p>
+  </footer>
+</body>
+<script>
+  const track = document.querySelector('.carousel-track');
+  const slides = document.querySelectorAll('.album');
+  const thumbs = document.querySelectorAll('.thumbnails img');
+
+  let index = 0;
+
+  function showSlide(i) {
+    index = i;
+    track.style.transform = `translateX(-${index * 100}%)`;
+
+    thumbs.forEach(t => t.classList.remove('active'));
+    thumbs[index].classList.add('active');
+  }
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      showSlide(parseInt(thumb.dataset.index));
+    });
+  });
+
+  showSlide(0);
+</script>
+</html>
